@@ -156,8 +156,8 @@ def run_all_tests(N: int = 10000, bins: int = 20, alpha: float = 0.05):
 
 
     normal_params = [(0.0, 1.0), (5.0, 2.0), (-2.0, 0.5)] 
-    for a, s in normal_params:
-        gen = NormalBoxMullerGenerator(mean=a, sigma=s, base_seed=123)
+    for i, (a, s) in enumerate(normal_params):
+        gen = NormalBoxMullerGenerator(mean=a, sigma=s, base_seed=123 + i)
         x = gen.sample(N)
         mean, var = sample_stats(x)
         print(f"\nNormal (a={a}, s={s}) generator: sample mean={mean:.4f}, sample var={var:.4f}")
